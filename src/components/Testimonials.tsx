@@ -1,10 +1,11 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 const Testimonials = () => {
+  const whatsappLink = "https://wa.me/message/LIZKZRGRXQFNF1";
+
   const slides = [
     {
       type: "testimonial",
@@ -66,7 +67,7 @@ const Testimonials = () => {
       type: "founder",
       content: {
         title: "Um Contador Especialista ao seu Lado",
-        text: "Olá, eu sou Leonardo, fundador da CONTABILIZA PSI. Com 6 anos de experiência e especialização na área da saúde, minha missão é desmistificar a contabilidade para psicólogos. Conte comigo para uma parceria transparente e focada no crescimento do seu consultório.",
+        text: "Olá, eu sou Leonardo, fundador da Contabiliza.PSI. Com 6 anos de experiência e especialização na área da saúde, minha missão é desmistificar a contabilidade para psicólogos. Conte comigo para uma parceria transparente e focada no crescimento do seu consultório.",
         signature: "Leonardo Tenório Pereira, CRC-SP 351015/O-8, Contador e Fundador"
       }
     }
@@ -77,11 +78,11 @@ const Testimonials = () => {
       <div className="container-width section-padding">
         <div className="text-center mb-16 animate-on-scroll">
           <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-            <span className="text-gray-800">Nosso Compromisso</span>
+            <span className="text-gray-800">Nosso Compromisso</span>{" "}
             <span className="block gradient-text">com Psicólogos</span>
           </h2>
           <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            A CONTABILIZA PSI nasceu de um propósito claro: oferecer uma contabilidade que realmente entende a rotina e os desafios dos psicólogos. Minha experiência na área da saúde me permite criar soluções que vão além dos números, trazendo paz de espírito para que você possa focar no que mais importa: seus pacientes.
+            A Contabiliza.PSI nasceu de um propósito claro: oferecer uma contabilidade que realmente entende a rotina e os desafios dos psicólogos. Minha experiência na área da saúde me permite criar soluções que vão além dos números, trazendo paz de espírito para que você possa focar no que mais importa: seus pacientes.
           </p>
         </div>
 
@@ -98,9 +99,9 @@ const Testimonials = () => {
                           {slide.type === "testimonial" ? (
                             <>
                               {/* Estrelas */}
-                              <div className="flex justify-center mb-4">
+                              <div className="flex justify-center gap-0.5 mb-4" aria-hidden="true">
                                 {[...Array(slide.content.stars)].map((_, i) => (
-                                  <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
+                                  <span key={i} className="icon-star-filled w-5 h-5 text-yellow-400" />
                                 ))}
                               </div>
                               
@@ -141,8 +142,8 @@ const Testimonials = () => {
             </CarouselContent>
             
             {/* Navegação do carrossel */}
-            <CarouselPrevious className="left-4" />
-            <CarouselNext className="right-4" />
+            <CarouselPrevious className="left-4" aria-label="Depoimento anterior" />
+            <CarouselNext className="right-4" aria-label="Próximo depoimento" />
           </Carousel>
         </div>
 
@@ -155,11 +156,15 @@ const Testimonials = () => {
               Junte-se aos psicólogos que já descobriram a tranquilidade de ter uma contabilidade especializada e humanizada.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button className="bg-gradient-primary hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-300 transform hover:scale-105 px-8 py-3">
-                Começar Agora
+              <Button asChild className="bg-gradient-primary hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-300 transform hover:scale-105 px-8 py-3">
+                <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                  Começar Agora
+                </a>
               </Button>
-              <Button variant="outline" className="border-primary-300 text-primary-700 hover:bg-primary-50 px-8 py-3">
-                Falar no WhatsApp
+              <Button asChild variant="outline" className="border-primary-300 text-primary-700 hover:bg-primary-50 px-8 py-3">
+                <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                  Falar no WhatsApp
+                </a>
               </Button>
             </div>
           </div>

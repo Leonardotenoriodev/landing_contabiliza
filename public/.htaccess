@@ -1,0 +1,55 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+AddType "text/markdown; charset=UTF-8" .md
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.md$">
+    Header set Cache-Control "private, no-store"
+    Header append Vary Accept
+  </FilesMatch>
+
+  <Files "index.html">
+    Header append Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"'
+    Header append Vary Accept
+  </Files>
+
+  <Files "contato.html">
+    Header append Link '</llms.txt>; rel="describedby"; type="text/plain", </contato.md>; rel="alternate"; type="text/markdown"'
+    Header append Vary Accept
+  </Files>
+
+  <Files "sobre.html">
+    Header append Link '</llms.txt>; rel="describedby"; type="text/plain", </sobre.md>; rel="alternate"; type="text/markdown"'
+    Header append Vary Accept
+  </Files>
+
+  <Files "termos.html">
+    Header append Link '</llms.txt>; rel="describedby"; type="text/plain", </termos.md>; rel="alternate"; type="text/markdown"'
+    Header append Vary Accept
+  </Files>
+
+  <Files "privacidade.html">
+    Header append Link '</llms.txt>; rel="describedby"; type="text/plain", </privacidade.md>; rel="alternate"; type="text/markdown"'
+    Header append Vary Accept
+  </Files>
+</IfModule>
+
+RewriteEngine On
+
+# Reescreve /mcp para o servidor MCP somente leitura
+RewriteRule ^mcp/?$ /mcp.php [L]
+
+# Redireciona /{rota}.html e /{rota}/ para /{rota} (301) sem loop usando THE_REQUEST
+RewriteCond %{THE_REQUEST} \s/+(contato|sobre|termos|privacidade)(?:\.html|/)[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# Negociação de conteúdo: Accept: text/markdown devolve o .md da rota
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteRule ^$ /index.md [L]
+
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteRule ^(contato|sobre|termos|privacidade)$ /$1.md [L]
+
+# Reescreve internamente /{rota} para /{rota}.html
+RewriteRule ^(contato|sobre|termos|privacidade)$ /$1.html [L]

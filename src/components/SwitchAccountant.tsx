@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, ArrowRight, Users, Clock, Shield, FileText } from "lucide-react";
+import { ArrowRight, Users, Clock, Shield, FileText } from "lucide-react";
 const SwitchAccountant = () => {
   const benefits = [{
     icon: Clock,
@@ -28,7 +28,7 @@ const SwitchAccountant = () => {
             Migração Facilitada
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-            <span className="text-gray-800">Trocar de Contador</span>
+            <span className="text-gray-800">Trocar de Contador</span>{" "}
             <span className="block gradient-text">Nunca Foi Tão Fácil</span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
@@ -42,7 +42,7 @@ const SwitchAccountant = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
           <div className="animate-on-scroll">
             <h3 className="text-3xl font-bold text-gray-800 mb-8">
-              Por que escolher a Contabiliza.Psi?
+              Por que escolher a Contabiliza.PSI?
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {benefits.map((benefit, index) => <Card key={index} className="border-none shadow-lg hover:shadow-xl transition-all duration-300 group">
@@ -82,11 +82,13 @@ const SwitchAccountant = () => {
                 </div>
                 <div className="mt-8 pt-6 border-t border-gray-200">
                   <Button 
+                    asChild
                     className="w-full bg-gradient-primary hover:shadow-lg hover:shadow-primary-500/25 py-3 font-semibold"
-                    onClick={() => window.open('https://wa.me/5511999999999?text=Olá! Gostaria de iniciar a migração gratuita da minha contabilidade para a Contabiliza.Psi', '_blank')}
                   >
-                    Iniciar Migração Gratuita
-                    <ArrowRight className="w-4 h-4 ml-2" />
+                    <a href="https://wa.me/message/LIZKZRGRXQFNF1" target="_blank" rel="noopener noreferrer">
+                      Iniciar Migração Gratuita
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </a>
                   </Button>
                 </div>
               </CardContent>

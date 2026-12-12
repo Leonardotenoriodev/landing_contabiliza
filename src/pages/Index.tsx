@@ -37,13 +37,15 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <Navbar />
-      <Hero />
-      <Services />
-      <Pricing />
-      <SwitchAccountant />
-      <FAQ />
-      <Testimonials />
-      <Newsletter />
+      <main>
+        <Hero />
+        <Services />
+        <Pricing />
+        <SwitchAccountant />
+        <FAQ />
+        <Testimonials />
+        <Newsletter />
+      </main>
       <Footer />
     </div>
   );

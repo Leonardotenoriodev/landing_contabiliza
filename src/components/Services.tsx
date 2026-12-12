@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, FileText, Calculator, TrendingUp, Clock, Users, Video, RefreshCw } from "lucide-react";
+import { FileText, Calculator, TrendingUp, Clock, Users, Video, RefreshCw } from "lucide-react";
 
 const Services = () => {
   const services = [
@@ -59,7 +59,7 @@ const Services = () => {
       <div className="container-width section-padding">
         <div className="text-center mb-16 animate-on-scroll">
           <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-            <span className="gradient-text">Serviços Especializados</span>
+            <span className="gradient-text">Serviços Especializados</span>{" "}
             <span className="block text-gray-800">para Psicólogos</span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
@@ -89,7 +89,7 @@ const Services = () => {
                 <ul className="space-y-2">
                   {service.features.map((feature, featureIndex) => (
                     <li key={featureIndex} className="flex items-center text-sm text-gray-700">
-                      <CheckCircle className="w-4 h-4 text-primary-500 mr-2 flex-shrink-0" />
+                      <span className="icon-check-circle w-4 h-4 text-primary-500 mr-2 flex-shrink-0" aria-hidden="true" />
                       {feature}
                     </li>
                   ))}

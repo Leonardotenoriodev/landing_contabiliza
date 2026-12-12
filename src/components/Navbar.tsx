@@ -22,7 +22,7 @@ const Navbar = () => {
           {/* Logo */}
           <div className="flex items-center">
             <Link to="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-              <img src="/lovable-uploads/babe957e-4ca5-44ee-b893-965475b63ee5.png" alt="Contabiliza.Psi" className="h-8 w-auto" />
+              <img src="/lovable-uploads/logo-navbar.png" alt="Contabiliza.PSI" width={217} height={32} className="h-8 w-auto" />
             </Link>
           </div>
 
@@ -55,8 +55,15 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <div className="md:hidden">
-            <Button variant="ghost" size="icon" onClick={toggleMenu} className="text-gray-700 hover:text-primary-600">
-              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleMenu}
+              aria-label={isMenuOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
+              aria-expanded={isMenuOpen}
+              className="text-gray-700 hover:text-primary-600"
+            >
+              {isMenuOpen ? <X className="w-6 h-6" aria-hidden="true" /> : <Menu className="w-6 h-6" aria-hidden="true" />}
             </Button>
           </div>
         </div>

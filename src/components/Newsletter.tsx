@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 const Newsletter = () => {
   const [email, setEmail] = useState("");
@@ -22,6 +21,7 @@ const Newsletter = () => {
     setIsLoading(true);
 
     try {
+      const { supabase } = await import("@/integrations/supabase/client");
       const { error } = await supabase
         .from('newsletter_emails')
         .insert([{ email }]);
@@ -66,7 +66,11 @@ const Newsletter = () => {
             Receba dicas práticas sobre gestão financeira e atualizações importantes sobre legislação para psicólogos.
           </p>
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <label htmlFor="newsletter-email" className="sr-only">
+              Seu melhor e-mail
+            </label>
             <Input 
+              id="newsletter-email"
               type="email" 
               placeholder="Digite seu melhor e-mail" 
               value={email}

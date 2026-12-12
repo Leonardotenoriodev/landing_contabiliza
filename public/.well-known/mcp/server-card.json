@@ -1,0 +1,23 @@
+{
+  "name": "contabilizapsi-mcp",
+  "version": "1.0.0",
+  "serverInfo": {
+    "name": "contabilizapsi-mcp",
+    "version": "1.0.0",
+    "description": "Servidor MCP somente leitura da Contabiliza.PSI (contabilidade digital para psicólogos)."
+  },
+  "endpoint": "https://www.contabilizapsi.com.br/mcp",
+  "transport": "streamable-http",
+  "capabilities": {
+    "tools": [
+      {
+        "name": "informacoes_contabilizapsi",
+        "description": "Retorna dados oficiais, canais de contato, endereço, CNPJ, responsável técnico e resumo dos planos da Contabiliza.PSI."
+      },
+      {
+        "name": "ler_pagina",
+        "description": "Lê o conteúdo em Markdown de uma página do site Contabiliza.PSI (inicio, contato, sobre, termos ou privacidade)."
+      }
+    ]
+  }
+}

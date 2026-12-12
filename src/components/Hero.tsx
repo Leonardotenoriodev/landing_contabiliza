@@ -19,8 +19,8 @@ const Hero = () => {
           </div>
           
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-            Contabilidade
-            <span className="block gradient-text">Digital Especializada</span>
+            Contabilidade{" "}
+            <span className="block gradient-text">Digital Especializada</span>{" "}
             <span className="block text-gray-800">para Psicólogos</span>
           </h1>
           
@@ -50,7 +50,7 @@ const Hero = () => {
               <div className="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mb-3">
                 <Calculator className="w-6 h-6 text-primary-600" />
               </div>
-              <h3 className="font-semibold text-gray-800 mb-2">Gestão Completa</h3>
+              <h2 className="font-semibold text-gray-800 mb-2">Gestão Completa</h2>
               <p className="text-sm text-gray-600 text-center">Declarações, impostos e muito mais</p>
             </div>
             
@@ -58,7 +58,7 @@ const Hero = () => {
               <div className="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mb-3">
                 <Shield className="w-6 h-6 text-primary-600" />
               </div>
-              <h3 className="font-semibold text-gray-800 mb-2">100% Seguro</h3>
+              <h2 className="font-semibold text-gray-800 mb-2">100% Seguro</h2>
               <p className="text-sm text-gray-600 text-center">Dados protegidos e criptografados</p>
             </div>
             
@@ -66,7 +66,7 @@ const Hero = () => {
               <div className="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mb-3">
                 <Heart className="w-6 h-6 text-primary-600" />
               </div>
-              <h3 className="font-semibold text-gray-800 mb-2">Foco no Paciente</h3>
+              <h2 className="font-semibold text-gray-800 mb-2">Foco no Paciente</h2>
               <p className="text-sm text-gray-600 text-center">Mais tempo para o que importa</p>
             </div>
           </div>

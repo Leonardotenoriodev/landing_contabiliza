@@ -7,7 +7,6 @@ import { Mail, Phone, MapPin, Clock, MessageCircle, Send } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useForm } from "react-hook-form";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { useState } from "react";
 
@@ -37,7 +36,7 @@ const Contact = () => {
         },
         body: JSON.stringify({
           access_key: "cfb1672d-8cab-4c0b-b8f1-c332fb51d6ec", // Substitua por sua access key do Web3Forms
-          subject: "Novo contato pelo site Contabiliza.Psi",
+          subject: "Novo contato pelo site Contabiliza.PSI",
           ...data,
         }),
       });
@@ -69,14 +68,15 @@ const Contact = () => {
     <div className="min-h-screen">
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-primary-50 to-white">
-        <div className="container-width section-padding">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-              <span className="text-gray-800">Entre em</span>
-              <span className="block gradient-text">Contato</span>
-            </h1>
+      <main>
+        {/* Hero Section */}
+        <section className="pt-32 pb-20 bg-gradient-to-br from-primary-50 to-white">
+          <div className="container-width section-padding">
+            <div className="max-w-4xl mx-auto text-center">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+                <span className="text-gray-800">Entre em</span>{" "}
+                <span className="block gradient-text">Contato</span>
+              </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Estamos aqui para esclarecer suas dúvidas e ajudar você a escolher
               a melhor solução contábil para sua prática psicológica.
@@ -105,10 +105,11 @@ const Contact = () => {
                   <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <label htmlFor="contact-full-name" className="block text-sm font-medium text-gray-700 mb-2">
                           Nome Completo
                         </label>
                         <Input
+                          id="contact-full-name"
                           placeholder="Seu nome completo"
                           {...register("full_name", { required: "Nome é obrigatório" })}
                         />
@@ -117,10 +118,11 @@ const Contact = () => {
                         )}
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <label htmlFor="contact-whatsapp" className="block text-sm font-medium text-gray-700 mb-2">
                           WhatsApp
                         </label>
                         <Input
+                          id="contact-whatsapp"
                           placeholder="(11) 99999-9999"
                           maxLength={15}
                           {...register("whatsapp", { required: "WhatsApp é obrigatório" })}
@@ -145,10 +147,11 @@ const Contact = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label htmlFor="contact-email" className="block text-sm font-medium text-gray-700 mb-2">
                         E-mail
                       </label>
                       <Input
+                        id="contact-email"
                         type="email"
                         placeholder="seu.email@exemplo.com"
                         {...register("email", {
@@ -165,10 +168,11 @@ const Contact = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label htmlFor="contact-situation" className="block text-sm font-medium text-gray-700 mb-2">
                         Situação Atual
                       </label>
                       <select
+                        id="contact-situation"
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
                         {...register("current_situation", { required: "Situação é obrigatória" })}
                       >
@@ -185,10 +189,11 @@ const Contact = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label htmlFor="contact-message" className="block text-sm font-medium text-gray-700 mb-2">
                         Mensagem
                       </label>
                       <Textarea
+                        id="contact-message"
                         placeholder="Conte-nos mais sobre suas necessidades..."
                         rows={4}
                         {...register("message")}
@@ -248,7 +253,12 @@ const Contact = () => {
                       </div>
                       <div className="flex-1">
                         <h3 className="font-semibold text-gray-800 mb-1">E-mail</h3>
-                        <p className="text-gray-600 text-sm">contato@contabilizapsi.com.br</p>
+                        <a
+                          href="mailto:contato@contabilizapsi.com.br"
+                          className="text-gray-600 hover:text-primary-600 transition-colors text-sm"
+                        >
+                          contato@contabilizapsi.com.br
+                        </a>
                       </div>
                     </div>
                   </CardContent>
@@ -262,7 +272,12 @@ const Contact = () => {
                       </div>
                       <div className="flex-1">
                         <h3 className="font-semibold text-gray-800 mb-1">Telefone</h3>
-                        <p className="text-gray-600 text-sm">(13) 99749-1518</p>
+                        <a
+                          href="tel:+5513997491518"
+                          className="text-gray-600 hover:text-primary-600 transition-colors text-sm"
+                        >
+                          (13) 99749-1518
+                        </a>
                       </div>
                     </div>
                   </CardContent>
@@ -289,6 +304,7 @@ const Contact = () => {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>
